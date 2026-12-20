@@ -6,7 +6,7 @@ GitHub may create the repository before it copies the template. Wait until `main
 
 ## Try the example
 
-With Hunch CLI alpha 4, run `hunch try .` from the root. The [synthetic CLI fixture](https://github.com/copyleftdev/hunch-cli/tree/v0.1.0-alpha.3/0.2/examples) routes a duplicate charge to billing but returns `["review", 1]`: confidence is 0.90, below 0.925. Replay checks recorded answers, not a live model.
+With Hunch CLI alpha 6, run `hunch try .` from the root. The [synthetic CLI fixture](https://github.com/copyleftdev/hunch-cli/tree/v0.1.0-alpha.6/0.2/examples) routes a duplicate charge to billing but returns `["review", 1]`: confidence is 0.90, below 0.925. Replay checks recorded answers, not a live model.
 
 Use `hunch search QUERY` to find playbooks (replace `QUERY` with a term like `support`) and `hunch try owner/repo@1.2.3` to try a published version with examples. Substitute a real repository and version; neither command sees unpublished edits.
 
@@ -24,6 +24,16 @@ For search without a demo, keep `hunch.discovery.json`, set `examples` to 0, omi
 1. Copy an entry in `hunch.examples.json` and give it a unique lowercase slug `name`. Put invented inputs in `evidence` and copy them into `record.request.evidence`. Match the recipe's model and inputs and copy the ordered questions into the request. Supply synthetic `record.answers` keyed by question ID, using the declared options.
 2. Save the `record` and `evidence` objects separately outside the repo. Run `hunch replay ../compiled.json ../record.json ../evidence.json`. Check the result against your policy and set `expected` to `[label, rule]`, where the first rule is 0 and the default follows the last rule.
 3. In `hunch.discovery.json`, write a description (up to 240 characters), a category and 1–12 unique keywords. Use lowercase slugs up to 32 characters for the category and keywords. Set `examples` to the array length. After every edit, including formatting, run `sha256sum hunch.examples.json` and copy only the 64 lowercase hex digits into `demo`. Check all cases with `hunch try .`.
+
+## Check discovery before tagging
+
+Choose phrases a developer might type without knowing your repository name. For the starter, run:
+
+```sh
+hunch doctor . --query "billing tickets" --query "ticket routing" --strict
+```
+
+Replace those phrases when you change the playbook. Add `--repo owner/repo` to include your intended address. Doctor runs offline and prints JSON. If `missing_terms` lists a word that accurately describes your task, consider replacing a redundant keyword with it, then rerun the check. Keep at least one keyword if you use discovery metadata. `--strict` exits 1 for any missed phrase and 2 for invalid input. Run `hunch try .` separately if you bundle examples. A match predicts CLI search, not inclusion or ranking in a public registry.
 
 ## Publish
 
