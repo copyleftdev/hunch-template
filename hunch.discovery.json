@@ -1,0 +1,12 @@
+{
+  "description": "Route support tickets to billing or technical support and flag ambiguous or low-confidence answers for review.",
+  "category": "support",
+  "keywords": [
+    "support",
+    "routing",
+    "tickets",
+    "billing"
+  ],
+  "examples": 1,
+  "demo": "eb8155cba3774189872dfc12c3365f3691b2d7b3b7e93333fcff731b5fb6720a"
+}
